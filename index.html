@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 برای تابانم 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0c0015, #1a0025, #2d0040);
+            font-family: 'Vazirmatn', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== ستاره‌های پس‌زمینه ===== */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* ===== قلب‌های شناور ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp var(--dur) ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+            }
+        }
+
+        /* ===== ذرات نورانی ===== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: drift var(--pdur) linear infinite;
+            box-shadow: 0 0 6px #ff69b4, 0 0 12px #ff1493;
+        }
+
+        @keyframes drift {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0);
+            }
+            25% { opacity: 1; transform: scale(1); }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0);
+            }
+        }
+
+        /* ===== حلقه‌های نورانی دور کارت ===== */
+        .glow-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            animation: ringPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .glow-ring:nth-child(1) {
+            width: 350px; height: 350px;
+            animation-delay: 0s;
+        }
+        .glow-ring:nth-child(2) {
+            width: 420px; height: 420px;
+            animation-delay: 0.5s;
+        }
+        .glow-ring:nth-child(3) {
+            width: 490px; height: 490px;
+            animation-delay: 1s;
+        }
+
+        @keyframes ringPulse {
+            0%, 100% {
+                transform: scale(0.9);
+                border-color: rgba(255, 105, 180, 0.1);
+                box-shadow: 0 0 10px rgba(255, 105, 180, 0.1);
+            }
+            50% {
+                transform: scale(1.1);
+                border-color: rgba(255, 105, 180, 0.4);
+                box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+            }
+        }
+
+        /* ===== کانتینر اصلی ===== */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            box-shadow:
+                0 0 40px rgba(255, 105, 180, 0.15),
+                inset 0 0 40px rgba(255, 105, 180, 0.05);
+            width: 85%;
+            max-width: 420px;
+            position: relative;
+            z-index: 10;
+            animation: containerFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== مراحل ===== */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: stepEnter 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes stepEnter {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateY(90deg);
+                filter: blur(10px);
+            }
+            50% {
+                transform: scale(1.05) rotateY(-5deg);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+
+        /* ===== قلب اصلی ===== */
+        .heart-icon {
+            font-size: 70px;
+            display: inline-block;
+            animation: heartBeat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 100, 0.6));
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        /* ===== عنوان ===== */
+        h1 {
+            color: #ff69b4;
+            font-size: 26px;
+            margin: 15px 0;
+            font-weight: 900;
+            text-shadow:
+                0 0 10px rgba(255, 105, 180, 0.5),
+                0 0 20px rgba(255, 105, 180, 0.3),
+                0 0 40px rgba(255, 105, 180, 0.2);
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowText {
+            0% {
+                text-shadow:
+                    0 0 10px rgba(255, 105, 180, 0.5),
+                    0 0 20px rgba(255, 105, 180, 0.3);
+            }
+            100% {
+                text-shadow:
+                    0 0 20px rgba(255, 105, 180, 0.8),
+                    0 0 40px rgba(255, 105, 180, 0.5),
+                    0 0 60px rgba(255, 105, 180, 0.3);
+            }
+        }
+
+        /* ===== متن ===== */
+        p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 16px;
+            margin: 15px 0;
+            animation: textFade 1.5s ease-in-out 0.3s both;
+        }
+
+        @keyframes textFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== دکمه ===== */
+        .btn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff1493);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 25px;
+            font-family: 'Vazirmatn', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            animation: btnGradient 3s ease infinite, btnPulse 2s ease-in-out infinite;
+            box-shadow:
+                0 0 15px rgba(255, 20, 147, 0.4),
+                0 0 30px rgba(255, 20, 147, 0.2);
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 15px rgba(255, 20, 147, 0.4),
+                    0 0 30px rgba(255, 20, 147, 0.2);
+            }
+            50% {
+                box-shadow:
+                    0 0 25px rgba(255, 20, 147, 0.6),
+                    0 0 50px rgba(255, 20, 147, 0.4),
+                    0 0 75px rgba(255, 20, 147, 0.2);
+            }
+        }
+
+        .btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow:
+                0 0 30px rgba(255, 20, 147, 0.7),
+                0 0 60px rgba(255, 20, 147, 0.4),
+                0 0 90px rgba(255, 20, 147, 0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== درخشش روی دکمه ===== */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 70%
+            );
+            animation: btnShine 2.5s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* ===== انیمیشن تایپ ===== */
+        .typewriter {
+            overflow: hidden;
+            border-left: 3px solid #ff69b4;
+            white-space: nowrap;
+            animation:
+                typing 2.5s steps(30) 0.5s both,
+                blinkCaret 0.75s step-end infinite;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blinkCaret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff69b4; }
+        }
+
+        /* ===== ایموجی‌های چرخان ===== */
+        .spin-emoji {
+            display: inline-block;
+            font-size: 40px;
+            animation: spinBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes spinBounce {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* ===== انیمیشن لرزش ===== */
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            75% { transform: translateX(5px) rotate(2deg); }
+        }
+
+        /* ===== انیمیشن بانس ===== */
+        .bounce-in {
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== حلقه قلب‌های دوار ===== */
+        .orbit-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+        }
+
+        .orbit-heart {
+            position: absolute;
+            font-size: 16px;
+            top: 50%; left: 50%;
+            animation: orbit var(--orbit-dur) linear infinite;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(var(--orbit-r)) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg); }
+        }
+
+        /* ===== انفجار قلب (کلیک دکمه) ===== */
+        .burst-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .burst-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: burst 1.2s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--bx), var(--by)) scale(1.5) rotate(var(--br));
+            }
+        }
+
+        /* ===== مرحله آخر - آتش‌بازی ===== */
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .fw-particle {
+            position: absolute;
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            animation: fwExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes fwExplode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--fx), var(--fy)) scale(0);
+            }
+        }
+
+        /* ===== موج نوری ===== */
+        .light-wave {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.5);
+            transform: translate(-50%, -50%);
+            animation: waveExpand 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes waveExpand {
+            0% {
+                width: 10px; height: 10px;
+                opacity: 0.8;
+            }
+            100% {
+                width: 200vw; height: 200vw;
+                opacity: 0;
+            }
+        }
+
+        /* ===== ستاره دنباله‌دار ===== */
+        .shooting-star {
+            position: fixed;
+            width: 3px; height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px white, 0 0 12px #ff69b4;
+            animation: shoot 1.5s linear forwards;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 80px; height: 2px;
+            background: linear-gradient(to left, transparent, rgba(255, 105, 180, 0.8));
+            transform-origin: right;
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(-45deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-400px, 400px) rotate(-45deg);
+            }
+        }
+
+        /* ===== متن آخر رنگین‌کمانی ===== */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff1493, #ff69b4, #ff6b6b, #ffd700, #ff69b4, #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowShift 3s ease infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== پراگرس بار ===== */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff1493, #ff69b4);
+            border-radius: 10px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px #ff1493;
+        }
+
+        /* ===== شمارنده مرحله ===== */
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.5s;
+        }
+
+        .dot.active {
+            background: #ff69b4;
+            box-shadow: 0 0 10px #ff69b4;
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ستاره‌ها -->
+    <div class="stars" id="stars"></div>
+
+    <!-- قلب‌های شناور -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ذرات -->
+    <div class="particles" id="particles"></div>
+
+    <!-- انفجار قلب -->
+    <div class="burst-container" id="burstContainer"></div>
+
+    <!-- حلقه‌های نورانی -->
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+
+    <!-- کارت اصلی -->
+    <div class="container">
+
+        <!-- قلب‌های دوار -->
+        <div class="orbit-hearts">
+            <div class="orbit-heart" style="--orbit-dur: 6s; --orbit-r: 160px; animation-delay: 0s;">💕</div>
+            <div class="orbit-heart" style="--orbit-dur: 8s; --orbit-r: 180px; animation-delay: 2s;">💗</div>
+            <div class="orbit-heart" style="--orbit-dur: 10s; --orbit-r: 200px; animation-delay: 4s;">✨</div>
+        </div>
+
+        <!-- مرحله ۱ -->
+        <div id="step1" class="step active">
+            <div class="heart-icon">❤️</div>
+            <h1>سلام تابان زندگیم</h1>
+            <p>به زورگیری قلبت خوش اومدی! 💘</p>
+            <button class="btn" onclick="goToStep(2)">🚀 شروع</button>
+        </div>
+
+        <!-- مرحله ۲ -->
+        <div id="step2" class="step">
+            <div class="spin-emoji">💫</div>
+            <h1>یه سوال جدی...</h1>
+            <p>می‌دونستی که لبخندت قشنگ‌ترین نقاشی دنیاست؟ 🎨</p>
+            <p>هر وقت می‌خندی، ستاره‌ها حسودیشون میشه! ⭐</p>
+            <button class="btn" onclick="goToStep(3)">😍 می‌دونستم!</button>
+        </div>
+
+        <!-- مرحله ۳ -->
+        <div id="step3" class="step">
+            <div class="spin-emoji">💝</div>
+            <h1>یه اعتراف</h1>
+            <p>هر ثانیه‌ای که می‌گذره، من بیشتر تو چشمای تو غرق می‌شم... 🌊</p>
+            <p>تو تنها دلیل لبخندای منی 🥰</p>
+            <button class="btn" onclick="goToStep(4)">💖 بیا مرحله آخر</button>
+        </div>
+
+        <!-- مرحله ۴ -->
+        <div id="step4" class="step">
+            <div class="heart-icon">👑</div>
+            <h1 class="rainbow-text">همیشگیِ من</h1>
+            <p>مرسی که هستی تابان</p>
+            <p>قلب من تا همیشه برای توئه ❤️‍🔥</p>
+            <p>دوستت دارم تا ابد و یه روز بیشتر... 💍</p>
+            <button class="btn" onclick="finalClick()">😘 بوس بهت</button>
+        </div>
+
+        <!-- نوار پیشرفت -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+        </div>
+
+        <!-- نقطه‌های مرحله -->
+        <div class="step-dots">
+            <div class="dot active" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
+            <div class="dot" id="dot4"></div>
+        </div>
+    </div>
+
+<script>
+    // ===== ساخت ستاره‌ها =====
+    function createStars() {
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 1) + 's');
+            star.style.animationDelay = Math.random() * 3 + 's';
+            container.appendChild(star);
+        }
+    }
+
+    // ===== ساخت قلب‌های شناور =====
+    function createFloatingHearts() {
+        const container = document.getElementById('floatingHearts');
+        const hearts = ['❤️', '💕', '💗', '💖', '💘', '💝', '✨', '🌟', '⭐'];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'float-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
+            heart.style.setProperty('--dur', (Math.random() * 8 + 6) + 's');
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(heart);
+        }
+    }
+
+    // ===== ساخت ذرات =====
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.setProperty('--pdur', (Math.random() * 5 + 3) + 's');
+            p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+            p.style.setProperty('--dy', (Math.random() * 200 - 100) + 'px');
+            p.style.animationDelay = Math.random() * 5 + 's';
+            const colors = ['#ff69b4', '#ff1493', '#ff6b6b', '#ffd700', '#da70d6'];
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 6px ${p.style.background}`;
+            container.appendChild(p);
+        }
+    }
+
+    // ===== انفجار قلب =====
+    function burstHearts(x, y) {
+        const container = document.getElementById('burstContainer');
+        const hearts = ['❤️', '💕', '💗', '💖', '💘', '✨', '🌟'];
+        for (let i = 0; i < 20; i++) {
+            const h = document.createElement('div');
+            h.className = 'burst-heart';
+            h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = x + 'px';
+            h.style.top = y + 'px';
+            const angle = (Math.PI * 2 / 20) * i;
+            const dist = Math.random() * 200 + 100;
+            h.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+            h.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+            h.style.setProperty('--br', (Math.random() * 720 - 360) + 'deg');
+            h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            container.appendChild(h);
+            setTimeout(() => h.remove(), 1200);
+        }
+    }
+
+    // ===== موج نوری =====
+    function lightWave() {
+        const wave = document.createElement('div');
+        wave.className = 'light-wave';
+        document.body.appendChild(wave);
+        setTimeout(() => wave.remove(), 1000);
+    }
+
+    // ===== ستاره دنباله‌دار =====
+    function shootingStar() {
+        const star = document.createElement('div');
+        star.className = 'shooting-star';
+        star.style.top = Math.random() * 40 + '%';
+        star.style.right = '-10px';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 1500);
+    }
+
+    // ===== آتش‌بازی =====
+    function firework(x, y) {
+        const container = document.createElement('div');
+        container.className = 'firework';
+        container.style.left = x + 'px';
+        container.style.top = y + 'px';
+        const colors = ['#ff1493', '#ff69b4', '#ffd700', '#ff6b6b', '#da70d6', '#00ff88', '#00bfff'];
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'fw-particle';
+            const angle = (Math.PI * 2 / 30) * i;
+            const dist = Math.random() * 150 + 50;
+            p.style.setProperty('--fx', Math.cos(angle) * dist + 'px');
+            p.style.setProperty('--fy', Math.sin(angle) * dist + 'px');
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 6px ${p.style.background}`;
+            container.appendChild(p);
+        }
+        document.body.appendChild(container);
+        setTimeout(() => container.remove(), 1500);
+    }
+
+    // ===== رفتن به مرحله بعد =====
+    let currentStep = 1;
+
+    function goToStep(step) {
+        // انفجار قلب از محل کلیک
+        const btn = event.target;
+        const rect = btn.getBoundingClientRect();
+        burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        // موج نوری
+        lightWave();
+
+        // ستاره دنباله‌دار
+        setTimeout(shootingStar, 300);
+        setTimeout(shootingStar, 600);
+
+        // تغییر مرحله
+        setTimeout(() => {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            // آپدیت نوار پیشرفت
+            document.getElementById('progressFill').style.width = (step * 25) + '%';
+
+            // آپدیت نقطه‌ها
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                d.classList.toggle('active', i < step);
+            });
+
+            currentStep = step;
+        }, 400);
+    }
+
+    // ===== کلیک نهایی =====
+    function finalClick() {
+        const btn = event.target;
+        const rect = btn.getBoundingClientRect();
+
+        // انفجار عظیم
+        burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        lightWave();
+
+        // آتش‌بازی‌های متعدد
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => {
+                firework(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight * 0.6
+                );
+            }, i * 300);
+        }
+
+        // ستاره‌های دنباله‌دار
+        for (let i = 0; i < 5; i++) {
+            setTimeout(shootingStar, i * 400);
+        }
+
+        // نمایش پیام
+        setTimeout(() => {
+            btn.textContent = '❤️‍🔥 عاشقتم تابان ❤️‍🔥';
+            btn.style.background = 'linear-gradient(135deg, #ff1493, #ffd700, #ff1493)';
+            btn.style.backgroundSize = '200% 200%';
+        }, 500);
+    }
+
+    // ===== ستاره دنباله‌دار خودکار =====
+    setInterval(shootingStar, 4000);
+
+    // ===== شروع =====
+    createStars();
+    createFloatingHearts();
+    createParticles();
+</script>
+
+</body>
+</html>
